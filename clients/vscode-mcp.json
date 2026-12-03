@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    { "type": "promptString", "id": "spaces-key", "description": "Spaces API key (spc_live_...)", "password": true }
+  ],
+  "servers": {
+    "spaces": {
+      "type": "http",
+      "url": "https://api.spacesos.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:spaces-key}" }
+    }
+  }
+}

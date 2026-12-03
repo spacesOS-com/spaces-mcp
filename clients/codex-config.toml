@@ -1,0 +1,4 @@
+# ~/.codex/config.toml
+[mcp_servers.spaces]
+url = "https://api.spacesos.com/mcp"
+bearer_token_env_var = "SPACES_API_KEY"

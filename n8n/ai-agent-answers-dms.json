@@ -1,0 +1,344 @@
+{
+  "name": "Answer Instagram, WhatsApp and LinkedIn DMs with an AI agent (Spaces)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Answer DMs with an AI agent\n\nSpaces sends each new message here. The workflow checks the signature, and the AI Agent answers it through the Spaces MCP server.\n\n**Setup**\n1. Get a Spaces API key at app.spacesos.com (Settings, API keys).\n2. Add a Bearer Auth credential with that key to **Spaces MCP**, and an Anthropic credential to the model.\n3. Activate the workflow and copy the production URL of **Spaces webhook**.\n4. Register it once:\n`curl -X POST https://api.spacesos.com/v1/events/webhooks -H \"Authorization: Bearer $KEY\" -H \"content-type: application/json\" -d '{\"url\":\"<production URL>\",\"events\":[\"message.received\"]}'`\n5. Put the `secret` from the answer in a Crypto credential (HMAC secret) on **Compute signature**. It is shown only once.\n\nFill in the business brief in Spaces so the agent knows your hours, prices and tone.",
+        "height": 560,
+        "width": 460
+      },
+      "id": "f340a1a5-317e-5a2f-ac98-331512423c55",
+      "name": "Note -560",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "spaces",
+        "options": {}
+      },
+      "id": "341719e5-85c0-58dd-9325-6845bfde3fd5",
+      "name": "Spaces webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "14d93a37-f8ff-5041-981b-89db98a44db7"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "fd62fe79-6a49-5e50-a1fa-b3ca7bb7d9a5",
+              "name": "signature",
+              "value": "={{ $json.headers['spacesos-signature'] || '' }}",
+              "type": "string"
+            },
+            {
+              "id": "ee8b225f-3864-5887-bd63-e48185d9cf33",
+              "name": "t",
+              "value": "={{ ($json.headers['spacesos-signature'] || '').split(',')[0].replace('t=', '') }}",
+              "type": "string"
+            },
+            {
+              "id": "daf21874-1428-52e6-b711-cd2c64ccd37b",
+              "name": "v1",
+              "value": "={{ (($json.headers['spacesos-signature'] || '').split(',')[1] || '').replace('v1=', '') }}",
+              "type": "string"
+            },
+            {
+              "id": "f83cce7f-2604-57c1-afe6-f154fbc0e698",
+              "name": "signed",
+              "value": "={{ ($json.headers['spacesos-signature'] || '').split(',')[0].replace('t=', '') }}.{{ JSON.stringify($json.body) }}",
+              "type": "string"
+            },
+            {
+              "id": "33d12980-2e94-5ea2-aa4e-804d00dd47c7",
+              "name": "event",
+              "value": "={{ $json.body }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c81d9c31-3593-5078-b771-fcd2154f6bae",
+      "name": "Settings",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "action": "hmac",
+        "type": "SHA256",
+        "value": "={{ $json.signed }}",
+        "dataPropertyName": "expected",
+        "encoding": "hex"
+      },
+      "id": "caf82e9a-f5bd-5a21-8dd3-23fe6c988ff7",
+      "name": "Compute signature",
+      "type": "n8n-nodes-base.crypto",
+      "typeVersion": 2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "f1feea8c-63fb-5cfe-bddf-882d5a1f7aab",
+              "leftValue": "={{ $json.expected }}",
+              "rightValue": "={{ $json.v1 }}",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "0f5b7725-bf0b-51c8-90d7-bce26bac449e",
+              "leftValue": "={{ Math.abs(Date.now() / 1000 - Number($json.t)) < 300 }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            },
+            {
+              "id": "ffea0088-8aff-50a4-a8c7-2dfbf69f5d75",
+              "leftValue": "={{ $json.event.type }}",
+              "rightValue": "message.received",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "bb6ab4f4-129e-5622-8e7f-1cd1345983b3",
+              "leftValue": "={{ $json.event.data.message.is_sender }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "false",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "4be6cb66-abac-5b13-8677-89ef26880ada",
+      "name": "Signed new message?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "c1003c0e-46ba-5cbc-b983-046155b01edb",
+              "name": "channel",
+              "value": "={{ $json.event.channel }}",
+              "type": "string"
+            },
+            {
+              "id": "9dafbe57-5a1b-5972-96e2-149294147781",
+              "name": "account_id",
+              "value": "={{ $json.event.account_id }}",
+              "type": "string"
+            },
+            {
+              "id": "9ef70645-6b0f-51f4-b848-6dc78ab1864d",
+              "name": "data",
+              "value": "={{ $json.event.data }}",
+              "type": "object"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "b95c217f-deef-5581-b99f-c0aade23f292",
+      "name": "Event",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.channel }} message from {{ $json.data.message.sender.name || 'a customer' }}.\naccount_id: {{ $json.account_id }}\nchat_id: {{ $json.data.chat_id }}\nMessage: {{ $json.data.message.text || '(an attachment)' }}",
+        "options": {
+          "systemMessage": "You answer customer messages for this business on Instagram, WhatsApp, LinkedIn, Facebook Messenger and Telegram, through the Spaces tools.\n1. Call get_business_brief first and follow it: hours, prices, tone, languages and what never to promise.\n2. Call list_messaging_messages for the chat to read what was said before.\n3. Answer once with reply_in_chat, using the account_id and chat_id you were given. Keep it short and in the customer's language.\n4. If the brief says a person should handle it, or you are not sure, call hand_to_person instead of guessing.\nNever send more than one reply per message.",
+          "maxIterations": 8
+        }
+      },
+      "id": "2056692b-3f73-59ac-b57e-1f9a57e4e1aa",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1120,
+        -20
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5-5",
+          "cachedResultName": "Claude Sonnet 5.5"
+        },
+        "options": {}
+      },
+      "id": "d712fcce-8f2e-58f9-a670-0f044873cd55",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        1000,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://api.spacesos.com/mcp",
+        "serverTransport": "httpStreamable",
+        "authentication": "bearerAuth",
+        "include": "selected",
+        "includeTools": [
+          "get_business_brief",
+          "list_messaging_messages",
+          "reply_in_chat",
+          "hand_to_person"
+        ],
+        "options": {}
+      },
+      "id": "5300463a-e144-5154-a9ff-4b3b7754e15f",
+      "name": "Spaces MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        1240,
+        200
+      ]
+    }
+  ],
+  "connections": {
+    "Spaces webhook": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Compute signature",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compute signature": {
+      "main": [
+        [
+          {
+            "node": "Signed new message?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Signed new message?": {
+      "main": [
+        [
+          {
+            "node": "Event",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        []
+      ]
+    },
+    "Event": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spaces MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

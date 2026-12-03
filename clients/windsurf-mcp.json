@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "spaces": {
+      "serverUrl": "https://api.spacesos.com/mcp",
+      "headers": { "Authorization": "Bearer spc_live_..." }
+    }
+  }
+}

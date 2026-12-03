@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.spacesos/spaces",
+  "title": "Spaces",
+  "description": "Read and answer Instagram, WhatsApp, LinkedIn, Messenger and Telegram messages from any AI agent.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.spacesos.com/docs/agents",
+  "icons": [{ "src": "https://www.spacesos.com/logo.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.spacesos.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Optional when the client signs in with OAuth. Otherwise a Spaces API key, sent as Bearer.",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://api.spacesos.com/mcp/start"
+    }
+  ]
+}

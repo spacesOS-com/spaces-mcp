@@ -1,0 +1,234 @@
+{
+  "name": "Answer DMs with an AI agent, polling (Spaces)",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "## Answer DMs with an AI agent (no public URL)\n\nFor n8n on your own computer or behind a firewall. Every minute it asks Spaces for new messages since the last run, and the AI Agent answers each one through the Spaces MCP server.\n\n**Setup**\n1. Get a Spaces API key at app.spacesos.com (Settings, API keys).\n2. Add one Bearer Auth credential with that key, and use it on **Get new events** and **Spaces MCP**.\n3. Add an Anthropic credential to the model.\n4. Activate the workflow. It starts from new messages; earlier ones are skipped.\n\nFill in the business brief in Spaces so the agent knows your hours, prices and tone.",
+        "height": 460,
+        "width": 460
+      },
+      "id": "f340a1a5-317e-5a2f-ac98-331512423c55",
+      "name": "Note -560",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -120
+      ]
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "minutes",
+              "minutesInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "be5d204c-9c17-5b48-afda-bf0e0488e038",
+      "name": "Every minute",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const state = $getWorkflowStaticData('global');\nreturn [{ json: { after: state.cursor || 'now' } }];\n"
+      },
+      "id": "f9081773-23c3-5c66-a282-398a01948fb2",
+      "name": "Last cursor",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://api.spacesos.com/v1/events",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "after",
+              "value": "={{ $json.after }}"
+            },
+            {
+              "name": "types",
+              "value": "message.received"
+            },
+            {
+              "name": "limit",
+              "value": "50"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "ed85bff8-4a17-5050-9b5e-e4415cde0885",
+      "name": "Get new events",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        440,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Keeps the place in the event stream between runs. Static data is saved only for an active workflow,\n// so a manual test run always starts from \"now\".\nconst state = $getWorkflowStaticData('global');\nconst page = $input.first().json;\nif (page.next_cursor) state.cursor = page.next_cursor;\nreturn (page.events || [])\n  .filter((e) => e.type === 'message.received' && !e.data?.message?.is_sender)\n  .map((e) => ({ json: { channel: e.channel, account_id: e.account_id, data: e.data } }));\n"
+      },
+      "id": "8a4f91b3-b0b0-538d-885c-c35b4336e7ca",
+      "name": "New messages",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        660,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.channel }} message from {{ $json.data.message.sender.name || 'a customer' }}.\naccount_id: {{ $json.account_id }}\nchat_id: {{ $json.data.chat_id }}\nMessage: {{ $json.data.message.text || '(an attachment)' }}",
+        "options": {
+          "systemMessage": "You answer customer messages for this business on Instagram, WhatsApp, LinkedIn, Facebook Messenger and Telegram, through the Spaces tools.\n1. Call get_business_brief first and follow it: hours, prices, tone, languages and what never to promise.\n2. Call list_messaging_messages for the chat to read what was said before.\n3. Answer once with reply_in_chat, using the account_id and chat_id you were given. Keep it short and in the customer's language.\n4. If the brief says a person should handle it, or you are not sure, call hand_to_person instead of guessing.\nNever send more than one reply per message.",
+          "maxIterations": 8
+        }
+      },
+      "id": "2056692b-3f73-59ac-b57e-1f9a57e4e1aa",
+      "name": "AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        900,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "claude-sonnet-5-5",
+          "cachedResultName": "Claude Sonnet 5.5"
+        },
+        "options": {}
+      },
+      "id": "d712fcce-8f2e-58f9-a670-0f044873cd55",
+      "name": "Anthropic Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatAnthropic",
+      "typeVersion": 1.6,
+      "position": [
+        780,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "endpointUrl": "https://api.spacesos.com/mcp",
+        "serverTransport": "httpStreamable",
+        "authentication": "bearerAuth",
+        "include": "selected",
+        "includeTools": [
+          "get_business_brief",
+          "list_messaging_messages",
+          "reply_in_chat",
+          "hand_to_person"
+        ],
+        "options": {}
+      },
+      "id": "5300463a-e144-5154-a9ff-4b3b7754e15f",
+      "name": "Spaces MCP",
+      "type": "@n8n/n8n-nodes-langchain.mcpClientTool",
+      "typeVersion": 1.4,
+      "position": [
+        1020,
+        220
+      ]
+    }
+  ],
+  "connections": {
+    "Every minute": {
+      "main": [
+        [
+          {
+            "node": "Last cursor",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Last cursor": {
+      "main": [
+        [
+          {
+            "node": "Get new events",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get new events": {
+      "main": [
+        [
+          {
+            "node": "New messages",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "New messages": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anthropic Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Spaces MCP": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

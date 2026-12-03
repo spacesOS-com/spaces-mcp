@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "spaces": {
+      "command": "npx",
+      "args": ["-y", "mcp-remote", "https://api.spacesos.com/mcp", "--header", "Authorization:Bearer ${SPACES_API_KEY}"],
+      "env": { "SPACES_API_KEY": "spc_live_..." }
+    }
+  }
+}
