@@ -1,5 +1,7 @@
 # Spaces MCP server
 
+[![Spaces MCP server on Glama](https://glama.ai/mcp/connectors/com.spacesos/spaces/badges/score.svg)](https://glama.ai/mcp/connectors/com.spacesos/spaces)
+
 Spaces lets your AI agent read and answer Instagram, WhatsApp, LinkedIn, Facebook Messenger and Telegram messages from the accounts a business already uses. It can also reply to comments and publish posts. Every action stays inside each platform's limits, so the accounts are not blocked.
 
 This repository holds setup snippets for each AI client, and small examples for the REST API and webhooks. The server itself is hosted, so there is nothing to install or run.
@@ -9,6 +11,10 @@ This repository holds setup snippets for each AI client, and small examples for 
 - REST API: `https://api.spacesos.com/v1` ([OpenAPI](https://www.spacesos.com/openapi.json))
 - Guide for agents: [llms.txt](https://www.spacesos.com/llms.txt), with every tool and limit in [llms-full.txt](https://www.spacesos.com/llms-full.txt)
 - Official MCP Registry: `com.spacesos/spaces`
+
+## Try it on Glama
+
+Spaces is listed on [Glama](https://glama.ai/mcp/connectors/com.spacesos/spaces). There you can browse its tools, check their quality score, and test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you connect it.
 
 ## Connect your AI client
 
