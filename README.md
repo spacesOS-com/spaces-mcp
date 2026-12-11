@@ -2,7 +2,7 @@
 
 [![Spaces MCP server on Glama](https://glama.ai/mcp/connectors/com.spacesos/spaces/badges/score.svg)](https://glama.ai/mcp/connectors/com.spacesos/spaces)
 
-Spaces lets your AI agent read and answer Instagram, WhatsApp, LinkedIn, Facebook Messenger and Telegram messages from the accounts a business already uses. It can also reply to comments and publish posts. Every action stays inside each platform's limits: per-account limits and pacing lower the risk of restrictions.
+Spaces lets your AI agent read and answer Instagram, WhatsApp, LinkedIn, Facebook Messenger and Telegram messages from the accounts a business already uses. It can also reply to comments and publish posts. Spaces paces every action inside each platform's limits and warms new accounts up, which lowers the risk of a block; no tool can guarantee a platform will never restrict an account.
 
 This repository holds setup snippets for each AI client, and small examples for the REST API and webhooks. The server itself is hosted, so there is nothing to install or run.
 
@@ -25,7 +25,7 @@ Claude (web, desktop and mobile), ChatGPT and Cursor can sign in with OAuth, so 
 | Claude Code | `claude mcp add --transport http spaces https://api.spacesos.com/mcp`, or install the plugin: `/plugin marketplace add spacesOS-com/spaces-plugins` |
 | Claude (web, desktop, mobile) | Settings, Connectors, Add custom connector, URL `https://api.spacesos.com/mcp` |
 | ChatGPT | Settings, Apps and connectors, Create, URL `https://api.spacesos.com/mcp`, sign in with OAuth |
-| Cursor | [clients/cursor-mcp.json](clients/cursor-mcp.json) in `~/.cursor/mcp.json` |
+| Cursor | Install the Spaces plugin (see [Cursor](#cursor) below), or put [clients/cursor-mcp.json](clients/cursor-mcp.json) in `~/.cursor/mcp.json` |
 | VS Code | [clients/vscode-mcp.json](clients/vscode-mcp.json) in `.vscode/mcp.json` |
 | Claude Desktop (config file) | [clients/claude-desktop.json](clients/claude-desktop.json) |
 | Windsurf | [clients/windsurf-mcp.json](clients/windsurf-mcp.json) |
@@ -35,6 +35,10 @@ Claude (web, desktop and mobile), ChatGPT and Cursor can sign in with OAuth, so 
 No account yet? Add `https://api.spacesos.com/mcp/start` to your client. Your agent can then sign you up with an emailed code and send you the link to connect your first account.
 
 A single channel has its own address too, for example `https://api.spacesos.com/mcp/whatsapp`.
+
+## Cursor
+
+This repository is also a Cursor plugin. The manifest is [.cursor-plugin/plugin.json](.cursor-plugin/plugin.json) and the server is set in [mcp.json](mcp.json), so there is no key or secret in it. Install Spaces from the Cursor plugin marketplace, or add the server by hand with [clients/cursor-mcp.json](clients/cursor-mcp.json). Cursor then signs you in to Spaces with OAuth.
 
 ## What your agent can do
 

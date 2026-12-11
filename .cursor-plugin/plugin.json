@@ -1,0 +1,15 @@
+{
+  "name": "spaces",
+  "displayName": "Spaces",
+  "description": "Read and answer Instagram, WhatsApp, LinkedIn, Messenger and Telegram messages from your AI agent, through the hosted Spaces MCP server.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Spacesos Inc."
+  },
+  "homepage": "https://www.spacesos.com/mcp",
+  "repository": "https://github.com/spacesOS-com/spaces-mcp",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": ["mcp", "whatsapp", "instagram", "linkedin", "messenger", "telegram", "inbox", "ai-agents"],
+  "mcpServers": "mcp.json"
+}

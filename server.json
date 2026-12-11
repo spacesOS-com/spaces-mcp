@@ -3,7 +3,8 @@
   "name": "com.spacesos/spaces",
   "title": "Spaces",
   "description": "Read and answer Instagram, WhatsApp, LinkedIn, Messenger and Telegram messages from any AI agent.",
-  "version": "1.0.0",
+  "version": "1.0.1",
+  "repository": { "url": "https://github.com/spacesOS-com/spaces-mcp", "source": "github" },
   "websiteUrl": "https://www.spacesos.com/docs/agents",
   "icons": [{ "src": "https://www.spacesos.com/logo.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
   "remotes": [

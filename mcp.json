@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "spaces": {
+      "url": "https://api.spacesos.com/mcp"
+    }
+  }
+}
