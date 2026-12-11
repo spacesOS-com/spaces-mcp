@@ -2,7 +2,7 @@
 
 [![Spaces MCP server on Glama](https://glama.ai/mcp/connectors/com.spacesos/spaces/badges/score.svg)](https://glama.ai/mcp/connectors/com.spacesos/spaces)
 
-Spaces lets your AI agent read and answer Instagram, WhatsApp, LinkedIn, Facebook Messenger and Telegram messages from the accounts a business already uses. It can also reply to comments and publish posts. Every action stays inside each platform's limits, so the accounts are not blocked.
+Spaces lets your AI agent read and answer Instagram, WhatsApp, LinkedIn, Facebook Messenger and Telegram messages from the accounts a business already uses. It can also reply to comments and publish posts. Every action stays inside each platform's limits: per-account limits and pacing lower the risk of restrictions.
 
 This repository holds setup snippets for each AI client, and small examples for the REST API and webhooks. The server itself is hosted, so there is nothing to install or run.
 
@@ -77,7 +77,7 @@ There is also a Spaces node for n8n: [n8n-nodes-spaces](https://github.com/space
 
 ## Pricing
 
-Every workspace starts with a 14-day free trial: 1 account and 200 actions, no card needed. Growth costs $19 a month per connected account and includes 1,000 actions per account a month, shared across the workspace. Each action after that costs $0.005. Reading is free. See [spacesos.com/pricing](https://www.spacesos.com/pricing).
+Every workspace starts with a 14-day free trial: 1 account and 200 actions, no card needed. LinkedIn needs Growth from the first account. Growth costs $19 a month per connected account, or $179.88 a year (21% off), and includes 1,000 actions per account a month, shared across the workspace. Each action after that costs $0.005. Reading is free. See [spacesos.com/pricing](https://www.spacesos.com/pricing).
 
 ## Support
 
