@@ -77,7 +77,7 @@ There is also a Spaces node for n8n: [n8n-nodes-spaces](https://github.com/space
 
 ## Pricing
 
-Free covers 1 account and 20 actions a day. Pay as you go costs $19 a month per account and includes 200 actions per account a day. Each action after that costs $0.005. Reading is free. See [spacesos.com/pricing](https://www.spacesos.com/pricing).
+Every workspace starts with a 14-day free trial: 1 account and 200 actions, no card needed. Growth costs $19 a month per connected account and includes 1,000 actions per account a month, shared across the workspace. Each action after that costs $0.005. Reading is free. See [spacesos.com/pricing](https://www.spacesos.com/pricing).
 
 ## Support
 
