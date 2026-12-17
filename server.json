@@ -1,12 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.spacesos/spaces",
-  "title": "Spaces",
-  "description": "Read and answer Instagram, WhatsApp, LinkedIn, Messenger and Telegram messages from any AI agent.",
-  "version": "1.0.1",
-  "repository": { "url": "https://github.com/spacesOS-com/spaces-mcp", "source": "github" },
-  "websiteUrl": "https://www.spacesos.com/docs/agents",
-  "icons": [{ "src": "https://www.spacesos.com/logo.svg", "mimeType": "image/svg+xml", "sizes": ["any"] }],
+  "title": "Spaces by SpacesOS",
+  "description": "Read and answer Instagram, WhatsApp, LinkedIn and Messenger chats from any AI agent.",
+  "version": "1.0.2",
+  "repository": {
+    "url": "https://github.com/spacesOS-com/spaces-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://www.spacesos.com/mcp",
+  "icons": [
+    {
+      "src": "https://www.spacesos.com/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",
